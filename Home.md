@@ -9,8 +9,8 @@
 * 安装 Jasmine           _npm install karma-jasmine jasmine-core --save-dev_
 * 安装 ngMock            _npm install angular-mocks --save-dev_
 * 安装 jasmine-jquery    _bower install jasmine-jquery --save_
-*安装 karma-read-json    _bower install karma-read-json_
-*下载实例                _https://github.com/wuhaibo/angularUnitTest_
+* 安装 karma-read-json    _bower install karma-read-json_
+* 下载实例                _https://github.com/wuhaibo/angularUnitTest_
 
 ## 实例文件目录解释  
 
