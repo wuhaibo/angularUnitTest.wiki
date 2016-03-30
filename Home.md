@@ -1,7 +1,7 @@
 
 # Angularjs 基于karma和jasmine的单元测试
 
-## 单元测试的配置
+## 1. 单元测试的配置
 
 
 * 安装 angular           _npm install angular --save_
@@ -12,11 +12,11 @@
 * 安装 karma-read-json    _bower install karma-read-json_
 * 下载实例                _https://github.com/wuhaibo/angularUnitTest_
 
-## 实例文件目录解释  
+## 2. 实例文件目录解释  
 
 ![](http://images2015.cnblogs.com/blog/592445/201603/592445-20160330213646660-318282557.jpg)
 
-## 测试controller
+## 3. 测试controller
 首先看看我们的controller的代码
 
 ```javascript
@@ -44,7 +44,7 @@ unitTestApp.controller('unitTestCtrl', function($scope,$http) {
 - 2. 定义了一个函数GetUser， 这个函数发送一个http get请求，来给scope.user 赋值
 我们先测试 1 再测试 2.
 
-### 1 测试controller中变量值是否正确
+### 3.1 测试controller中变量值是否正确
 测试的代码在  _/test/unit/controllersSpec.js_, 测试代码简单说明如下
 ```javascript
 'use strict';
@@ -104,7 +104,7 @@ expect(scope.name).toEqual('william wood **is me** ');
 ![](http://images2015.cnblogs.com/blog/592445/201603/592445-20160330214853066-1934415266.jpg)
 Ok 到此为止我们已经可以测试一个controller了。下面我们介绍如何模拟http请求的返回值测试$http服务相关的逻辑。
 
-### 2 模拟http请求返回值，测试$http服务相关
+### 3.2 模拟http请求返回值，测试$http服务相关
 记得我们在controller中有一个GetUser函数
 ```javascript
  //通过http请求得到user
@@ -146,7 +146,7 @@ Ok 到此为止我们已经可以测试一个controller了。下面我们介绍�
     }));
 ```
 
-## 从文件中读取json，来模拟 http请求返回数据
+## 4. 从文件中读取json，来模拟 http请求返回数据
 有些时候我们需要返回比较大的json数据, 这时json数据像上面这样写在测试代码里就不大现实。比较可行的方案是把json数据保存在json文件中，并从文件中读取数据。这时我们就需要Karma-Read-JSON的帮助。
 
 **我们已经在单元测试的配置中安装了这个插件，并在 /test/karma.conf.js 中做了设置，这里对设置进行简单的说明。(可以跳过阅读这一步，只要记得将模拟使用的 json文件放在 test/mock/ 文件夹中，并且文件后缀为.json)**
@@ -204,7 +204,7 @@ files : [
         expect(scope.user.length).toBe(2);       
        }));
 ```
-## 测试返回promise的service
+## 5. 测试返回promise的service
 先来看看service代码，代码可在_app\js\services.js_ 中找到
 ```javascript
 'use strict';
