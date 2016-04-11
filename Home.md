@@ -274,3 +274,65 @@ describe('Test GetUserNumberService', function() {
 });
 ```
 有一个值得注意的地方, 为了将变化传递到当前作用域，所以要使用 _$rootScope.$apply()_;
+
+
+## 5. 测试中对http请求返回模拟html数据
+有时候我们需要使用html页面数据，在测试中怎么才能模拟返回html数据呢？
+- 1.在测试中引入jasmine-jquery框架，因为在parse http数据时会用到
+```javascript
+files : [
+        …
+       //test framework
+       'app/bower_components/jasmine-jquery/lib/jasmine-jquery.js',
+        …
+     ],
+```
+2.向karma指定在测试中会用到的模拟数据文件格式，
+```javascript
+files : [
+           …   
+           // fixtures
+          {pattern: 'test/mock/*.html',  included: false}
+           …
+    ],
+```
+注意这里的根目录是在karma.conf.js文件中设置的，如下
+```javascript
+   basePath : '../', //设置 karma.conf.js所在目录/../  为根目录
+```
+在本实例中模拟数据需要的 html文件应该放在test/mock 文件夹中
+
+**当设置进行完后，再来看我们的测试代码**
+```javascript
+it('test mock read html from file', 
+        inject(function($injector) {
+            
+        //模拟返回数据   
+        var fixture = jasmine.getFixtures();
+        fixture.fixturesPath = 'base';
+        fixture.load('test/mock/data.html');
+        //get full html
+        var htmlPage = $('html')[0].outerHTML;
+        var $httpBackend = $injector.get('$httpBackend');
+        $httpBackend.whenGET('/auth.py').respond(htmlPage);
+        
+         // 通过injector得到service    
+         var readDataFromHtmlService = $injector.get('readDataFromHtml');          
+         var promise = readDataFromHtmlService;
+         var userName;
+         promise.then(function(data){
+             userName = data;
+         });
+         
+         //强迫httpBackend返回数据
+         $httpBackend.flush();  
+         
+         //通过injector得到$rootScope      
+        var $rootScope = $injector.get('$rootScope');    
+        //强迫传递到当前作用域
+        $rootScope.$apply();     
+        
+        expect(userName).toContain('test');   
+        
+    }));
+```
