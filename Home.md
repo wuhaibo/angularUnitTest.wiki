@@ -276,7 +276,7 @@ describe('Test GetUserNumberService', function() {
 有一个值得注意的地方, 为了将变化传递到当前作用域，所以要使用 _$rootScope.$apply()_;
 
 
-## 5. 测试中对http请求返回模拟html数据
+## 6. 测试中对http请求返回模拟html数据
 有时候我们需要使用html页面数据，在测试中怎么才能模拟返回html数据呢？
 - 1.在测试中引入jasmine-jquery框架，因为在parse http数据时会用到
 ```javascript
